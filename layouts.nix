@@ -104,6 +104,16 @@ in
           ];
         })
         (partials.counter { })
+        (a
+          [ (attrs.href "https://en.wikipedia.org/wiki/Trinity") ]
+          [
+            (img [
+              (attrs.class "nix-trinity")
+              (attrs.src "/images/nix-trinity.svg")
+              (attrs.alt "Алтарь триединому Никсу 🙏❄️")
+            ])
+          ]
+        )
         (h3 [ ] [ "NixOS — объявлено размножение отклонений!" ])
         (partials.memes {
           memesList = [

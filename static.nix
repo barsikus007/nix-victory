@@ -1,5 +1,52 @@
+{ pkgs, lib, ... }:
+let
+  shield = pkgs.fetchurl {
+    url = "https://upload.wikimedia.org/wikipedia/commons/b/b3/Shield-Trinity-Scutum-Fidei-English.svg";
+    hash = "sha256-rG9ww7+hHNhpsGgaATE0Fi8psiF6sl9wjjkn+rwaeu4=";
+  };
+  raw = builtins.replaceStrings [ "\r\n" ] [ "\n" ] (builtins.readFile shield);
+  geometry =
+    let
+      after = builtins.elemAt (lib.splitString "<g transform=" raw) 1;
+    in
+    "<g transform=" + lib.head (lib.splitString "</g>" after) + "</g>\n</g>";
+in
 {
   config.website.files = {
+    "images/nix-trinity.svg".text = /* xml */ ''
+      <svg width="520" height="468" viewBox="0 0 520 468" xmlns="http://www.w3.org/2000/svg">
+      <title>Nix Trinity</title>
+      <desc>Based on the public-domain Shield of the Trinity by AnonMoos and Sumudu Fernando.</desc>
+      ${geometry}
+      <defs>
+      <linearGradient id="rainbow">
+      <stop offset="0%" stop-color="#c10100"/>
+      <stop offset="20%" stop-color="#ff6705"/>
+      <stop offset="40%" stop-color="#fdb00b"/>
+      <stop offset="60%" stop-color="#029b3b"/>
+      <stop offset="80%" stop-color="#0088cc"/>
+      <stop offset="100%" stop-color="#5a37bb"/>
+      </linearGradient>
+      </defs>
+      <g fill="#000000" font-family="'Comic Sans MS', 'Comic Sans', cursive" text-anchor="middle" dominant-baseline="central">
+      <g font-size="28" font-weight="bold">
+      <text x="74.8896" y="75.988" fill="url(#rainbow)">nixpkgs</text>
+      <text x="444.95" y="75.988" fill="url(#rainbow)">NixOS</text>
+      <text x="259.92" y="181.906">Nix</text>
+      <text fill="url(#rainbow)"><tspan x="259.92" y="379.0159">Nix</tspan><tspan x="259.92" y="407.0159">DSL</tspan></text>
+      </g>
+      <g font-size="27">
+      <text x="259.92" y="46">Is Not</text>
+      <text transform="translate(142 244) rotate(60)">Is Not</text>
+      <text transform="translate(378 244) rotate(-60)">Is Not</text>
+      <text transform="translate(167 129) rotate(30)">Is</text>
+      <text transform="translate(352 129) rotate(-30)">Is</text>
+      <text transform="translate(259.92 287) rotate(-90)">Is</text>
+      </g>
+      </g>
+      </svg>
+    '';
+
     "css/style.css".text = /* css */ ''
       h1, h2, h3, h4, h5, h6, body {
         margin: 0;
@@ -104,6 +151,13 @@
       }
       .yandex-mirror img:hover {
         opacity: 1;
+      }
+
+      .nix-trinity {
+        display: block;
+        width: min(420px, 85vw);
+        height: auto;
+        margin: 0;
       }
 
       .memes {
