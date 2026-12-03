@@ -2,8 +2,8 @@
   description = "Никс Победа - сайт о победе Nix";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
-    flake-utils.url = "github:numtide/flake-utils";
+    nixpkgs.url = "nixpkgs/nixos-26.05";
+    flake-utils.url = "flake-utils";
     nixtml = {
       url = "github:arnarg/nixtml";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -60,7 +60,7 @@
             program =
               (pkgs.writeShellScript "serve-watch" ''
                 echo "Watching folder"
-                ${pkgs.lib.getExe pkgs.watchexec} --restart --debounce=3000 nix run .#serve
+                ${pkgs.lib.getExe pkgs.watchexec} --restart --debounce=3s nix run .#serve
               '').outPath;
           };
           serve-watch-offline = {
@@ -68,7 +68,7 @@
             program =
               (pkgs.writeShellScript "serve-watch-offline" ''
                 echo "Watching folder"
-                ${pkgs.lib.getExe pkgs.watchexec} --restart --debounce=3000 nix run .#serve --option substitute false
+                ${pkgs.lib.getExe pkgs.watchexec} --restart --debounce=3s nix run .#serve --option substitute false
               '').outPath;
           };
         };
