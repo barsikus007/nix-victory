@@ -136,6 +136,7 @@ in
             "/images/safety.png"
             "/images/wojak.png"
             "/images/nixmaxxer.png"
+            "/images/nix-user.jpg"
             {
               element = a [ (attrs.href "https://nixos.com") ] [
                 (img [
@@ -188,6 +189,7 @@ in
                     )
                   ];
             }
+            "/images/cake-irl.jpg"
           ];
         })
         (div
