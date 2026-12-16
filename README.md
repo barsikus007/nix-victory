@@ -24,3 +24,29 @@ sed -i \
   -e 's|d="M0 0h1024v1024H0z|d="|' \
   cake.svg
 ```
+
+### как стать девочкой-волшебницей
+
+```shell
+(
+  set -e -o pipefail
+  host='<ssh-host>'
+  tmp=$(mktemp --directory)
+  trap 'rm --recursive -- "$tmp"' EXIT
+  download() {
+    local pack=$1 initial=${1:0:1} id
+    shift
+    mkdir --parents "$tmp/stickers/$pack/"
+    for id; do
+      url="https://data.chpic.su/stickers/${initial,}/$pack/${pack}_$id.webp"
+      timeout 30s ssh -T -n -o BatchMode=yes -o ControlMaster=auto -o ControlPersist=10s -S "$tmp/ssh" \
+        "$host" curl --fail --silent --show-error --max-time 20 --max-filesize 1048576 "$url" |
+        magick webp:- -resize 200x200 -strip -quality 85 "$tmp/stickers/$pack/$id.webp"
+    done
+  }
+  download Madoka_Magica {001..101}
+  download HomuraPack {001..107}
+  download nekostickerpack218 {001..040}
+  cp --recursive "$tmp/stickers/" static/
+)
+```

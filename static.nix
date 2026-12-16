@@ -1,5 +1,10 @@
 { pkgs, lib, ... }:
 let
+  stickers = lib.pipe ./static/stickers [
+    lib.filesystem.listFilesRecursive
+    (map (file: lib.removePrefix (toString ./static) (toString file)))
+    (lib.filter (lib.hasSuffix ".webp"))
+  ];
   shield = pkgs.fetchurl {
     url = "https://upload.wikimedia.org/wikipedia/commons/b/b3/Shield-Trinity-Scutum-Fidei-English.svg";
     hash = "sha256-rG9ww7+hHNhpsGgaATE0Fi8psiF6sl9wjjkn+rwaeu4=";
@@ -214,12 +219,7 @@ in
         }
       });
 
-      const madokaStickerPacks = {
-        Madoka_Magica: 101,
-        HomuraPack: 107,
-        nekostickerpack218: 40,
-      };
-      const madokaStickerPacksKeys = Object.keys(madokaStickerPacks);
+      const madokaStickers = ${builtins.toJSON stickers};
       function startFallingItems() {
         const container = document.body;
 
@@ -238,18 +238,9 @@ in
             element.src = "https://mc-heads.net/body/Madoka";
             element.alt = "Madoka";
           } else {
-            const randomPackName =
-              madokaStickerPacksKeys[
-                Math.floor(Math.random() * madokaStickerPacksKeys.length)
-              ];
-            const randomSticker = (
-              Math.floor(Math.random() * madokaStickerPacks[randomPackName]) + 1
-            )
-              .toString()
-              .padStart(3, "0");
             element = document.createElement("img");
-            element.src = `https://data.chpic.su/stickers/''${randomPackName.at(0).toLowerCase()}/''${randomPackName}/''${randomPackName}_''${randomSticker}.webp`;
-            element.alt = `Madoka Sticker ''${randomPackName} #''${randomSticker}`;
+            element.src = madokaStickers[Math.floor(Math.random() * madokaStickers.length)];
+            element.alt = "";
           }
 
           element.className = "falling-thing";
