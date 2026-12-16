@@ -1,0 +1,56 @@
+<svg width="520" height="468" viewBox="0 0 520 468" xmlns="http://www.w3.org/2000/svg">
+<title>Nix Trinity</title>
+<desc>Based on the public-domain Shield of the Trinity by AnonMoos and Sumudu Fernando.</desc>
+<g transform="translate(0,468) scale(1,-1)">
+<g stroke-width="2.9" stroke="#000000" fill="#ffffff">
+<path d="M22.8008,391.287
+L232.294,270.144
+V28.5845
+H287.545
+V270.144
+L497.026,391.287
+L469.401,439.137
+L259.92,317.994
+L49.801,439.137Z"/>
+<path d="M76.8035,392.012
+H443.036
+L259.92,74.9841Z
+M15.9036,386.606
+L225.12,24.2341
+H294.72
+L503.936,386.606
+L469.136,446.88
+H50.7036Z"/>
+<circle cx="259.92" cy="286.094" r="63.799"/>
+<circle cx="74.8896" cy="392.012" r="63.799"/>
+<circle cx="444.95" cy="392.012" r="63.799"/>
+<circle cx="259.92" cy="74.9841" r="63.799"/>
+</g>
+</g>
+<defs>
+<linearGradient id="rainbow">
+<stop offset="0%" stop-color="#c10100"/>
+<stop offset="20%" stop-color="#ff6705"/>
+<stop offset="40%" stop-color="#fdb00b"/>
+<stop offset="60%" stop-color="#029b3b"/>
+<stop offset="80%" stop-color="#0088cc"/>
+<stop offset="100%" stop-color="#5a37bb"/>
+</linearGradient>
+</defs>
+<g fill="#000000" font-family="'Comic Sans MS', 'Comic Sans', cursive" text-anchor="middle" dominant-baseline="central">
+<g font-size="28" font-weight="bold">
+<text x="74.8896" y="75.988" fill="url(#rainbow)">nixpkgs</text>
+<text x="444.95" y="75.988" fill="url(#rainbow)">NixOS</text>
+<text x="259.92" y="181.906">Nix</text>
+<text fill="url(#rainbow)"><tspan x="259.92" y="379.0159">Nix</tspan><tspan x="259.92" y="407.0159">DSL</tspan></text>
+</g>
+<g font-size="27">
+<text x="259.92" y="46">Is Not</text>
+<text transform="translate(142 244) rotate(60)">Is Not</text>
+<text transform="translate(378 244) rotate(-60)">Is Not</text>
+<text transform="translate(167 129) rotate(30)">Is</text>
+<text transform="translate(352 129) rotate(-30)">Is</text>
+<text transform="translate(259.92 287) rotate(-90)">Is</text>
+</g>
+</g>
+</svg>

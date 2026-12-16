@@ -103,6 +103,13 @@ footer {
   opacity: 1;
 }
 
+.nix-trinity {
+  display: block;
+  width: min(420px, 85vw);
+  height: auto;
+  margin: 0;
+}
+
 .memes {
   display: flex;
   flex-direction: column;
